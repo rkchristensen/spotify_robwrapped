@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spotify RobWrapped (Static)</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Static dashboard</p>
+          <h1>Spotify RobWrapped</h1>
+          <p class="subtitle">Browser-only analytics from your Spotify export files. No backend required.</p>
+        </div>
+      </header>
+
+      <section id="status" class="status-card">Ready. Import Spotify JSON files to begin.</section>
+
+      <section class="panel controls-panel">
+        <h3>History Import (Local Files)</h3>
+        <p class="help-text">
+          Select `StreamingHistory_music_*.json` and/or `endsong_*.json` from your Spotify privacy export.
+        </p>
+        <p class="help-text">For a full 5-year view, select all matching files at once.</p>
+        <div class="control-row">
+          <input id="history-files" type="file" accept="application/json" multiple />
+          <button id="import-btn" class="btn btn-primary">Import selected files</button>
+          <button id="clear-btn" class="btn btn-secondary">Clear all local data</button>
+        </div>
+        <p id="import-status" class="help-text"></p>
+      </section>
+
+      <section class="panel controls-panel">
+        <h3>Analysis Window</h3>
+        <div class="control-row">
+          <label>
+            From
+            <input id="from-date" type="date" />
+          </label>
+          <label>
+            To
+            <input id="to-date" type="date" />
+          </label>
+          <button id="last-5y-btn" class="btn btn-secondary">Use last 5 years</button>
+          <button id="refresh-btn" class="btn btn-primary">Refresh analytics</button>
+        </div>
+      </section>
+
+      <div class="metrics-grid">
+        <article class="metric">
+          <p>Total listening hours</p>
+          <h2 id="metric-hours">0</h2>
+        </article>
+        <article class="metric">
+          <p>Total plays</p>
+          <h2 id="metric-plays">0</h2>
+        </article>
+        <article class="metric">
+          <p>Unique artists</p>
+          <h2 id="metric-artists">0</h2>
+        </article>
+        <article class="metric">
+          <p>Unique tracks</p>
+          <h2 id="metric-tracks">0</h2>
+        </article>
+      </div>
+
+      <div class="chart-grid">
+        <section class="panel chart-panel">
+          <h3>Trend: Listening hours by month</h3>
+          <canvas id="trend-hours-chart" aria-label="Monthly listening hours"></canvas>
+        </section>
+        <section class="panel chart-panel">
+          <h3>Trend: Unique artists by month</h3>
+          <canvas id="trend-artists-chart" aria-label="Monthly unique artists"></canvas>
+        </section>
+      </div>
+
+      <div class="chart-grid">
+        <section class="panel chart-panel">
+          <h3>Trend: Dominant genre share by month</h3>
+          <canvas id="trend-genre-chart" aria-label="Monthly dominant genre share"></canvas>
+        </section>
+        <section class="panel">
+          <h3>Dominant genre timeline</h3>
+          <ul id="trend-genre-list" class="item-list"></ul>
+        </section>
+      </div>
+
+      <div class="chart-grid">
+        <section class="panel chart-panel">
+          <h3>% listening by hour</h3>
+          <canvas id="hour-chart" aria-label="Listening by hour"></canvas>
+        </section>
+        <section class="panel chart-panel">
+          <h3>% listening by day-part</h3>
+          <canvas id="daypart-chart" aria-label="Listening by day part"></canvas>
+        </section>
+      </div>
+
+      <div class="chart-grid">
+        <section class="panel chart-panel">
+          <h3>% listening by genre</h3>
+          <canvas id="genre-chart" aria-label="Listening by genre"></canvas>
+        </section>
+        <section class="panel chart-panel">
+          <h3>% listening by artist country</h3>
+          <canvas id="country-chart" aria-label="Listening by artist country"></canvas>
+        </section>
+      </div>
+
+      <div class="list-grid">
+        <section class="panel">
+          <h3>Favorite artists by listening time</h3>
+          <ul id="artists-list" class="item-list"></ul>
+        </section>
+        <section class="panel">
+          <h3>Favorite tracks by listening time</h3>
+          <ul id="tracks-list" class="item-list"></ul>
+        </section>
+      </div>
+
+      <section class="panel">
+        <h3>Metadata Coverage</h3>
+        <p id="coverage" class="help-text">-</p>
+        <p class="help-text">Country and genres are from manual metadata only in static mode.</p>
+      </section>
+
+      <section class="panel">
+        <h3>Manual Metadata Editor</h3>
+        <div class="control-row">
+          <label>
+            Artist
+            <input id="artist-name" type="text" placeholder="Artist name" />
+          </label>
+          <label>
+            Country
+            <input id="artist-country" type="text" placeholder="US" />
+          </label>
+          <label>
+            Genres (comma-separated)
+            <input id="artist-genres" type="text" placeholder="pop, dance pop" />
+          </label>
+          <button id="save-metadata-btn" class="btn btn-primary">Save metadata</button>
+        </div>
+        <p id="metadata-status" class="help-text"></p>
+        <h4>Top artists missing country or genre</h4>
+        <ul id="missing-metadata-list" class="item-list"></ul>
+      </section>
+    </main>
+  </body>
+</html>

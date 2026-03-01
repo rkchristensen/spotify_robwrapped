@@ -1,81 +1,44 @@
-# Spotify Analytics Starter (Python Runtime)
+# spotify_robwrapped (Static GitHub Pages)
 
-Local dashboard for deep Spotify listening analytics with secure login and historical imports.
+Browser-only Spotify analytics dashboard.
 
-## Runtime
+## Live URL
 
-No Node.js is required. This project runs with Python 3 only.
+- `https://rkchristensen.github.io/spotify_robwrapped/`
 
-## Setup
+## What this version does
 
-1. Configure env file:
+- No backend required
+- Runs directly on GitHub Pages
+- Imports Spotify export files locally in your browser
+- Computes analytics locally (time of day, trends, top artists/tracks)
+- Stores imported data + manual metadata in browser `localStorage`
 
-```bash
-cd "/Users/robertchristensen/Documents/New project/spotify-analytics"
-cp .env.example .env
-```
+## How to use
 
-2. Edit `.env`:
-
-```ini
-PORT=3000
-SPOTIFY_CLIENT_ID=your_client_id_here
-SPOTIFY_REDIRECT_URI=http://127.0.0.1:3000/api/auth/callback
-SESSION_SECRET=use_a_long_random_string
-```
-
-3. Start server:
-
-```bash
-python3 server.py
-```
-
-Open: `http://127.0.0.1:3000`
-
-## What you get
-
-- OAuth login (Spotify Authorization Code + PKCE)
-- Local SQLite history database (`data/history.db`)
-- Import from Spotify privacy export files (`StreamingHistory_music_*.json`, `endsong_*.json`)
-- Breakdowns by:
-  - Time of day (hour + day-part)
-  - Genre
-  - Artist country
-- Trend views:
-  - Monthly listening hours
-  - Monthly unique artists
-  - Monthly dominant genre share
-- Manual country editor for artist corrections
-- Auto-refresh pull from recent Spotify plays
-
-## Getting 5-year history
-
-1. Request account data from Spotify privacy settings.
-2. Download and unzip export.
-3. In dashboard, import all matching files in one pass:
+1. Open the Pages URL.
+2. Import Spotify files:
    - `StreamingHistory_music_*.json`
    - `endsong_*.json`
-4. Click `Use last 5 years` and `Refresh history analytics`.
-5. Run enrichment actions for better metadata quality.
+3. Click `Use last 5 years` and `Refresh analytics`.
+4. Add artist country/genres in `Manual Metadata Editor` for better group breakdowns.
 
-## API endpoints
+## Static limitations
 
-- `GET /api/health`
-- `GET /api/auth/login`
-- `GET /api/auth/callback`
-- `POST /api/auth/logout`
-- `GET /api/me`
-- `POST /api/history/import`
-- `POST /api/history/ingest-recent`
-- `GET /api/history/stats`
-- `GET /api/history/summary?from=<iso>&to=<iso>`
-- `GET /api/history/trends?from=<iso>&to=<iso>`
-- `GET /api/history/artists/missing-country?limit=30`
-- `POST /api/history/artist-country`
-- `POST /api/history/enrich/spotify`
-- `POST /api/history/enrich/musicbrainz`
+- No Spotify OAuth login in this static mode
+- No direct API enrich calls to Spotify from backend
+- Country/genre metadata is manual in this version
 
-## Caveats
+## Files served by GitHub Pages
 
-- Spotify Web API cannot provide complete 5-year play-by-play history directly.
-- Artist country is not part of Spotify artist objects; country enrichment is best-effort.
+- `index.html`
+- `styles.css`
+- `app.js`
+
+## Deploy/update
+
+```bash
+git add index.html styles.css app.js README.md
+git commit -m "Convert to static GitHub Pages build"
+git push
+```
